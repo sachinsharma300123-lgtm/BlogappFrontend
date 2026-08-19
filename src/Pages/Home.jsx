@@ -43,19 +43,19 @@ export const Home = () => {
         <h2 className='text-4xl font-bold text-black  text-center my-10'>Explore Topics</h2>
     
     {/* explore by categories */}
-    <div className='grid grid-cols-4 grid-rows-3 gap-3 w-3/4 mx-auto'>
-    {
-        blogCategories.map((cat,index)=>{
-            return(
-              <Link key={index} to={`/blogbycategory/${cat}`}>
-               <div className='h-24 w-56 rounded shadow-2xs shadow-blue-200 bg-black flex items-center px-5'>
-                    <p className='text-xl text-white font-bold'>{cat}</p>
-                </div>
-              </Link>
-            )
-        })
-    }
-    </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 w-full sm:w-11/12 md:w-3/4 mx-auto px-3 sm:px-0">
+  {blogCategories.map((cat, index) => {
+    return (
+      <Link key={index} to={`/blogbycategory/${cat}`} className="min-w-0">
+        <div className="h-24 w-full rounded-lg shadow-md shadow-blue-200 bg-black flex items-center justify-center px-2 sm:px-4">
+          <p className="text-sm sm:text-lg md:text-xl text-white font-bold text-center leading-tight break-words">
+            {cat}
+          </p>
+        </div>
+      </Link>
+    );
+  })}
+</div>
     </div>
     
 
